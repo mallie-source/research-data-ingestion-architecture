@@ -1,47 +1,42 @@
-# Research Data Ingestion Architecture
+# Ecological Data Ingestion Architecture
 
-A modular ingestion system designed to standardize, validate, and normalize ecological field research submissions across distributed contributors.
+## Overview
 
-## Architecture Layers
+This project demonstrates a modular ingestion pipeline designed for structured ecological observation data.
 
-1. **Ingestion**
-   - Controlled intake of structured CSV data
-   - No transformation at this stage
+The system enforces:
 
-2. **Validation**
-   - Schema enforcement
-   - Required field checks
-   - Date format validation
-   - Numeric integrity checks
+- Reproducibility
+- Formatting consistency
+- Controlled validation
+- Structured archival output
 
-3. **Normalization**
-   - Standardized casing
-   - ISO date formatting
-   - Structured output transformation
+---
 
-4. **Output Layer**
-   - Clean structured dataset
-   - Rejected record log
-
-## Pipeline Flow
+## Architectural Flow
 
 FIELD SUBMISSION  
-↓  
-SCHEMA VALIDATION  
-↓  
-NORMALIZATION LAYER  
-↓  
-STRUCTURED ARCHIVE  
+→ SCHEMA VALIDATION  
+→ NORMALIZATION LAYER  
+→ STRUCTURED ARCHIVE  
 
-## Design Principles
+---
 
-- Separation of concerns
-- Deterministic processing
-- Reproducibility
-- Structured integrity
-- Clear rejection handling
+## Modules
 
-## How To Run
+- ingestion.py – CSV loading
+- validation.py – Schema enforcement
+- normalization.py – Field standardization
+- main.py – Pipeline orchestration
 
-```bash
+---
+
+## Execution
+
 python3 main.py
+
+---
+
+## Design Philosophy
+
+This is a layered ingestion system demonstrating separation of concerns.
